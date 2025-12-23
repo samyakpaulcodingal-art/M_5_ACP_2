@@ -1,0 +1,41 @@
+// Parent class
+class Person {
+    constructor(name, age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    // Instance method
+    showDetails() {
+        console.log("Name: " + this.name);
+        console.log("Age: " + this.age);
+    }
+
+    // Static method
+    static greet() {
+        console.log("Welcome! This is a static method.");
+    }
+}
+
+// Child class (Inheritance)
+class Student extends Person {
+    constructor(name, age, grade) {
+        super(name, age); // calling parent constructor
+        this.grade = grade;
+    }
+
+    // Child class method
+    showStudentDetails() {
+        this.showDetails(); // accessing parent method
+        console.log("Grade: " + this.grade);
+    }
+}
+
+// Calling static method
+Person.greet();
+
+// Creating object of child class
+let student1 = new Student("Rahul", 15, "10th Grade");
+
+// Accessing methods to display properties
+student1.showStudentDetails();
